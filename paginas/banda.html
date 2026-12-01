@@ -10,33 +10,45 @@
 
     <script src="./js/sessao.js"></script>
 
-    <link rel="stylesheet" href="../style/index.css">
+    <link rel="stylesheet" href="../style/banda.css">
     <link rel="icon" href="../assets/logo_umbra.png">
     <link rel="preconnect" href="https://fonts.gstatic.com">
 </head>
 
 <body>
-    <div class="header">
-      <div class="container">
-        <a href="index.html"><img src="../assets/logo_umbra.png" alt=""></a>
-        <h1 class="titulo">Umbra Ecclesia</h1>
-        <ul class="navbar">
-          <li>
-            <a href="../paginas/clero.html">O Clero</a>
-          </li>
-          <li>|</li>
-          <li>
-            <a href="../paginas/escrituras.html">As Escrituras</a>
-          </li>
-          <li>|</li>
-          <li>
-            <a class="selecionado" href="../paginas/banda.html">A Banda</a>
-          </li>
-          <a href="../paginas/cadastro.html"><button class="botao-cadastro">Cadastro</button></a>
-          <a href="../paginas/login.html"><button class="botao-login">Login</button></a>
-        </ul>
-      </div>
-    </div>
+    <header class="header">
+        <div class="container">
+            <a href="../paginas/index.html" class="logo">
+                <img src="../assets/logo_umbra.png"
+                     alt="Logo Umbra Ecclesia">
+                <h1>
+                    Umbra<br>
+                    Ecclesia
+                </h1>
+            </a>
+            <nav class="navbar">
+                <a href="../paginas/clero.html">
+                    O Clero
+                </a>
+                <a href="../paginas/escrituras.html">
+                    As Escrituras
+                </a>
+                <a href="../paginas/banda.html">
+                    A Banda
+                </a>
+            </nav>
+            <div class="botoes">
+                <a href="../paginas/cadastro.html"
+                   class="botao-cadastro">
+                    Cadastro
+                </a>
+                <a href="../paginas/login.html"
+                   class="botao-login">
+                    Login
+                </a>
+            </div>
+        </div>
+    </header>
   
     <div class="banner">
     </div>
@@ -75,16 +87,36 @@
       <p>Os álbuns que marcaram a trajetória da congregação.</p>
     </div>
   
-    <div class="footer">
-      <div class="container">
-        <h2>Vida Longa Ao Clero</h2>
-        <h3>In Nomine Ghost</h3>
-        <h4>Umbra Ecclesia</h4>
-        <h4>Todos os direitos reservados a <i>'A Ghoul Writer'</i></h4>
-        <a href="https://ghost-official.com/"><h4>https://ghost-official.com</h4></a>
-        <p>In Umbra, Congregamur</p>
-      </div>
+    <footer class="footer">
+
+    <div class="footer-titulo">
+
+        <h2>Vida Longa ao Clero</h2>
+
+        <p>In Nomine Ghost</p>
+
     </div>
+
+    <div class="footer-informacoes">
+
+        <p>Umbra Ecclesia</p>
+
+        <p>
+            Todos os direitos reservados à
+            <em>A Ghoul Writer</em>
+        </p>
+
+        <a href="https://ghost-official.com" target="_blank">
+            https://ghost-official.com
+        </a>
+
+        <p class="footer-frase">
+            In Umbra, Congregamur
+        </p>
+
+    </div>
+
+</footer>
   </body>
 
 </html>

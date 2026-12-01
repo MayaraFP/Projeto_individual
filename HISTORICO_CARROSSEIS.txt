@@ -1,0 +1,67 @@
+HISTORICO DOS CARROSSEIS
+========================
+
+CARROSSEL 1: BANNER PRINCIPAL
+-----------------------------
+
+Prompt do usuario:
+"crie um carrossel de imagens na pagina index.html dentro da div class \"banner\" utilizando as imagens presentes em assets dentro do repositorio banner_carrossel"
+
+Resposta:
+"Carrossel criado na div.banner da paginas/index.html.
+
+Incluido:
+- 3 imagens da pasta assets/banner_carrossel
+- Troca automatica a cada 5 segundos
+- Botoes anterior/proximo
+- Indicadores clicaveis
+- Pausa ao passar o mouse ou focar
+- Layout responsivo
+- Publicacao da pasta assets pelo Express
+
+Arquivos alterados:
+- paginas/index.html
+- style/index.css
+- app.js
+
+A porta 3333 ja estava ocupada por um servidor em execucao."
+
+Implementacao realizada:
+- Imagens utilizadas: banner_umbra_1.png, banner_umbra_2.jpg e banner_umbra_3.jpg.
+- O carrossel foi inserido dentro da div com classe banner.
+- Foram adicionados controles de navegacao, indicadores e troca automatica.
+- A pasta assets foi disponibilizada pelo Express no caminho /assets.
+
+
+CARROSSEL 2: ALBUNS
+--------------------
+
+Prompt do usuario:
+"faca tambem um carrossel de imagens dentro de index.html na div class \"escrituras\" utilizando as imagens dentro de assets no repositorio albuns. Siga o padrao de organizacao ja presente no site, ou seja quero que tenham de 4 a 5 imagens por visualizacao"
+
+Resposta:
+"Carrossel de albuns criado na secao escrituras de index.html.
+
+Incluido:
+- Todas as 8 capas da pasta assets/albuns
+- 5 imagens visiveis em telas grandes
+- 4 imagens visiveis em telas menores
+- Botoes anterior/proximo
+- Indicadores de navegacao
+- Transicao horizontal
+- Layout integrado ao estilo atual do site
+
+Arquivos alterados:
+- paginas/index.html
+- style/index.css
+
+As imagens foram verificadas e o JavaScript do servidor continua valido."
+
+Implementacao realizada:
+- Imagens utilizadas: opus_eponimous.png, infestissuman.png, ghosts.png,
+  meliora.png, impera.png, prequelle.png, seven_inches.png e skeleta.png.
+- O carrossel foi inserido dentro da div com classe escrituras.
+- Foram adicionados botoes, indicadores e transicao horizontal.
+- A visualizacao exibe 5 capas em telas grandes e 4 em telas menores.
+- Duas capas de continuidade foram adicionadas para evitar uma visualizacao
+  incompleta no segundo grupo de 5 imagens.
