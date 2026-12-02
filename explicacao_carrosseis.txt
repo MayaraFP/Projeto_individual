@@ -1,0 +1,204 @@
+PROMPT DO USUARIO
+=================
+
+me explique como funciona e como foi feito os carrosseis de imagens
+
+
+RESPOSTA
+========
+
+Os carrosséis estão na página paginas/index.html e usam uma combinação de HTML, CSS e JavaScript.
+
+1. Carrossel principal
+----------------------
+
+Está entre as linhas 53 e 81 do index.html.
+
+HTML
+
+Cada imagem é um slide:
+
+<img class="carousel-slide is-active"
+     src="/assets/banner_carrossel/banner_umbra_4.jpg">
+
+A classe is-active indica qual imagem está visível inicialmente. Também existem:
+
+- Botão anterior
+- Botão próximo
+- Indicadores circulares, chamados de dots
+
+CSS
+
+No style/index.css, as imagens ficam sobrepostas:
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+
+Todas começam invisíveis:
+
+opacity: 0;
+
+A imagem ativa recebe:
+
+.carousel-slide.is-active {
+    opacity: 1;
+}
+
+Quando a classe is-active muda de uma imagem para outra, o CSS cria o efeito de fade.
+
+JavaScript
+
+O JavaScript localiza os elementos:
+
+const slides = [...carousel.querySelectorAll('.carousel-slide')];
+const dots = [...carousel.querySelectorAll('.carousel-dot')];
+let currentSlide = 0;
+
+A função principal é:
+
+function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+
+Essa operação permite que o carrossel seja circular:
+
+- Depois da última imagem, volta para a primeira.
+- Antes da primeira, vai para a última.
+
+Depois, o código ativa apenas o slide correspondente:
+
+slide.classList.toggle('is-active', isActive);
+
+Os dots também são atualizados:
+
+dot.classList.toggle('is-active', isActive);
+
+Troca automática
+
+A função abaixo troca a imagem a cada cinco segundos:
+
+function startAutoplay() {
+    clearInterval(autoplay);
+    autoplay = setInterval(() => showSlide(currentSlide + 1), 5000);
+}
+
+O carrossel também pausa quando o mouse passa sobre ele:
+
+carousel.addEventListener('mouseenter', () => clearInterval(autoplay));
+carousel.addEventListener('mouseleave', startAutoplay);
+
+Quando o usuário clica em um botão ou dot, o slide muda e o contador automático é reiniciado.
+
+
+2. Carrossel de álbuns
+----------------------
+
+Está na seção .escrituras do index.html.
+
+A diferença é que ele mostra várias imagens ao mesmo tempo: cinco em telas grandes e quatro em telas menores.
+
+Estrutura
+
+As imagens ficam dentro de uma faixa:
+
+<div class="album-carousel-viewport">
+    <div class="album-track">
+        <img class="album-card" src="/assets/albuns/opus_eponimous.png">
+        <img class="album-card" src="/assets/albuns/infestissuman.png">
+        ...
+    </div>
+</div>
+
+O viewport esconde o que está fora da área visível:
+
+.album-carousel-viewport {
+    overflow: hidden;
+}
+
+A faixa contém todos os álbuns:
+
+.album-track {
+    display: flex;
+    transition: transform 0.45s ease-in-out;
+}
+
+Quantidade de imagens
+
+No JavaScript:
+
+function getAlbumsPerView() {
+    return window.matchMedia('(max-width: 900px)').matches ? 4 : 5;
+}
+
+Isso significa:
+
+- Até 900 pixels de largura: quatro álbuns.
+- Acima de 900 pixels: cinco álbuns.
+
+O CSS também ajusta o tamanho:
+
+.album-card {
+    flex: 0 0 calc((100% - 48px) / 5);
+}
+
+Em telas menores, a regra @media modifica esse valor para quatro imagens.
+
+Movimento horizontal
+
+Quando o usuário muda de página:
+
+function showAlbumPage(page) {
+    albumPage = Math.max(0, Math.min(page, pageCount - 1));
+    albumTrack.style.transform =
+        `translateX(-${albumPage * albumViewport.clientWidth}px)`;
+}
+
+O translateX desloca a faixa inteira para a esquerda.
+
+Por exemplo:
+
+- Página 0: deslocamento de 0px
+- Página 1: deslocamento de -largura-do-viewport
+- Página 2: deslocamento de -2 * largura-do-viewport
+
+A transição definida no CSS cria o movimento suave.
+
+Dots dos álbuns
+
+Os indicadores são criados dinamicamente:
+
+const dot = document.createElement('button');
+albumDots.appendChild(dot);
+
+A quantidade de dots depende da quantidade de páginas:
+
+const pageCount = Math.ceil(8 / albumsPerView);
+
+Com oito álbuns:
+
+- Cinco por tela: duas páginas.
+- Quatro por tela: duas páginas.
+
+Responsividade
+
+Quando o tamanho da janela muda:
+
+window.addEventListener('resize', () => {
+    renderAlbumDots();
+    showAlbumPage(albumPage);
+});
+
+O sistema recalcula quantos álbuns devem aparecer e reposiciona a faixa.
+
+
+Resumo
+======
+
+- O carrossel principal mostra uma imagem por vez e usa opacity para fazer fade.
+- Ele possui autoplay, botões, dots e pausa ao passar o mouse.
+- O carrossel de álbuns mostra várias imagens e usa translateX para deslizar horizontalmente.
+- O número de álbuns visíveis muda conforme o tamanho da tela.
+- Os dots do carrossel de álbuns são criados pelo JavaScript.
