@@ -125,6 +125,177 @@
     border-color: #D6B36A;
 }
 
+/* Seção geral */
+.clerical-section {
+    background-color: #111;
+    color: #eee;
+    padding: 20px;
+    font-family: 'Georgia', serif;
+}
+
+/* Título da página */
+.titulo {
+    margin-left: 140px;
+    margin-bottom: 20px;
+}
+
+.titulo h2 {
+    font-size: 25px;
+    font-weight: normal;
+    margin: 0 0 8px;
+}
+
+.titulo h3 {
+    color: #b00000;
+    font-size: 16px;
+    font-weight: normal;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Painel da linha do tempo */
+.papado {
+    background-color: #303030;
+    border-radius: 18px;
+    padding: 25px 30px;
+    margin: 0 auto;
+    max-width: 1550px;
+}
+
+.papado > h2 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 15px;
+    margin: 0 0 12px;
+}
+
+.papado > h3 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: normal;
+    margin-bottom: 45px;
+    color: #ccc;
+}
+
+/* Linha vertical */
+.timeline {
+    position: relative;
+    padding-left: 65px;
+    padding: 10px 0 10px 55px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #ed001c;
+}
+
+/* Cada personagem */
+.personagem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 130px;
+    margin-bottom: 25px;
+}
+
+/* Círculos da linha */
+.personagem::before {
+    content: "";
+    position: absolute;
+    left: -57px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #ed001c;
+}
+
+/* Imagens */
+.personagem img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Textos */
+.descricao {
+    flex: 1;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #ddd;
+}
+
+.descricao h3 {
+    font-size: 20px;
+    font-weight: normal;
+    color: #fff;
+    margin-bottom: 12px;
+    margin: 0 0 10px;
+}
+
+.descricao p {
+    margin: 5px 0;
+    line-height: 1.35;
+}
+
+.descricao .atuacao {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #aaa;
+}
+
+/* Alternância dos personagens */
+.personagem:nth-child(even) {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .papado {
+        padding: 15px;
+    }
+
+    .timeline {
+        padding-left: 35px;
+    }
+
+    .timeline::before {
+        left: 8px;
+    }
+
+    .personagem::before {
+        left: -33px;
+    }
+
+    .personagem {
+        gap: 12px;
+        min-height: 100px;
+    }
+
+    .personagem img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .descricao {
+        font-size: 10px;
+    }
+
+    .descricao h3 {
+        font-size: 14px;
+    }
+}
+
 
 /* FOOTER */
 
