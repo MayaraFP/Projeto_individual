@@ -15,6 +15,9 @@
     height: 95px;
     background-color: #A60000;
     border-bottom: 2px solid #B99A50;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 /* CONTAINER */
@@ -122,4 +125,388 @@
 .botao-login:hover {
     background-color: #D6B36A;
     border-color: #D6B36A;
+}
+
+.loading-div {
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    display: none;
+}
+
+#loading-gif {
+    width: 55px;
+    height: 55px;
+}
+
+/* =====================================
+   ESTRUTURA GERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #1b1b1b;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   BANNERS LATERAIS
+===================================== */
+
+.sidebannerL,
+.sidebannerR {
+    position: fixed;
+    bottom: 0;
+    width: 16%;
+    overflow: hidden;
+    pointer-events: none;
+    position: fixed;
+    top: var(--altura-header);
+    z-index: 1;
+}
+
+.sidebannerL {
+    left: 0;
+}
+
+.sidebannerR {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.sidebannerL img,
+.sidebannerR img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Escurecimento na parte inferior */
+
+.sidebannerL::after,
+.sidebannerR::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 65%,
+        rgba(20, 20, 20, 0.85) 100%
+    );
+}
+
+/* =====================================
+   PAINEL CENTRAL
+===================================== */
+
+.login {
+    position: relative;
+    z-index: 2;
+
+    width: 68%;
+    margin-left: 16%;
+
+    min-height: calc(100vh - var(--altura-header));
+    padding: 0;
+
+    display: block;
+    background-color: #101010;
+}
+
+.login .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* =====================================
+   FORMULÁRIO
+===================================== */
+
+.card-cadastro {
+    width: 100%;
+    min-height: calc(100vh - 70px);
+
+    background-color: #101010;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    padding: 16px 10%;
+}
+
+/* =====================================
+   TÍTULOS
+===================================== */
+
+.card-cadastro h2 {
+    color: #c4a45c;
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.card-cadastro h4 {
+    color: #a98d53;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   CAMPOS
+===================================== */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+}
+
+.campo label {
+    color: #c4a45c;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+}
+
+.campo input {
+    width: 100%;
+    height: 30px;
+    padding: 2px 10px;
+
+    border: none;
+    border-radius: 8px;
+    outline: none;
+
+    background-color: #aaa;
+    color: #171717;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+}
+
+.campo input:focus {
+    background-color: #ddd;
+    box-shadow: 0 0 0 1px #a00000;
+}
+
+/* =====================================
+   BOTÃO
+===================================== */
+
+.botao {
+    width: 100%;
+    height: 30px;
+
+    border: none;
+    border-radius: 4px;
+
+    background-color: #a00000;
+    color: #e6d5b0;
+
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.botao:hover {
+    background-color: #c00000;
+}
+
+/* =====================================
+   LOGIN
+===================================== */
+
+.redirecionando {
+    text-align: center;
+    margin-top: -15px;
+}
+
+.redirecionando h3 {
+    color: #bdb0a0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.redirecionando a {
+    color: #c4a45c;
+    text-decoration: none;
+}
+
+.redirecionando a:hover {
+    color: #a00000;
+}
+
+/* =====================================
+   LOADING E ALERTAS
+===================================== */
+
+.loading-div {
+    display: none;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.loading-div img {
+    width: 45px;
+}
+
+/* =====================================
+   LOGIN - PAINEL CENTRAL
+===================================== */
+
+.login .card-login {
+    width: 100%;
+    min-height: calc(100vh - var(--altura-header, 95px));
+
+    background-color: #101010;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    padding: 18px 4%;
+}
+
+/* =====================================
+   TÍTULO E SUBTÍTULO
+===================================== */
+
+.login .card-login h2 {
+    color: #c4a45c;
+
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+    font-weight: 400;
+
+    margin: 0;
+}
+
+.login .card-login h3 {
+    color: #a98d53;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 400;
+
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   FORMULÁRIO
+===================================== */
+
+.login .card-login .formulario {
+    width: 80%;
+    margin: 70px auto 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* =====================================
+   CAMPOS
+===================================== */
+
+.login .card-login .campo {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.login .card-login .campo label {
+    color: #c4a45c;
+
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.login .card-login .campo input {
+    width: 100%;
+    height: 30px;
+
+    padding: 2px 10px;
+
+    border: none;
+    border-radius: 8px;
+    outline: none;
+
+    background-color: #aaa;
+    color: #222;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+}
+
+.login .card-login .campo input:focus {
+    background-color: #ddd;
+    box-shadow: 0 0 0 1px #a00000;
+}
+
+/* =====================================
+   BOTÃO DE LOGIN
+===================================== */
+
+.login .card-login .botao {
+    width: 100%;
+    height: 30px;
+
+    margin-top: 58px;
+
+    border: none;
+    border-radius: 4px;
+
+    background-color: #a00000;
+    color: #e6d5b0;
+
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login .card-login .botao:hover {
+    background-color: #c00000;
+}
+
+/* =====================================
+   LOADING
+===================================== */
+
+.login .card-login .loading-div {
+    display: none;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.login .card-login .loading-div img {
+    width: 45px;
 }

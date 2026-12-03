@@ -31,9 +31,9 @@
                 <a href="/escrituras.html">
                     As Escrituras
                 </a>
-                <a href="/banda.html">
+                <!--<a href="/banda.html">
                     A Banda
-                </a>
+                </a> -->
             </nav>
             <div class="botoes">
                 <a href="/cadastro.html"
@@ -54,55 +54,75 @@
         <img src="/assets/side_banner.png" alt="banner_fumaca">
     </div>
     <div class="login">
-        <div class="alerta_erro">
-            <div class="card_erro" id="cardErro">
-                <span id="mensagem_erro"></span>
-            </div>
-        </div>
-        <div class="container">
-            <div class="card card-login">
-                <h2>Bem-Vindo de Volta</h2>
-                <h3>HE IS AND WE ARE</h3>
-                <div class="formulario">
-                    <div class="campo">
-                        <label for="ipt_email">E-Mail</label>
-                        <input id="ipt_email" type="text" placeholder="Login">
-                    </div>
-                    <div class="campo">
-                        <label for="ipt_senha">Senha</label>
-                        <input id="ipt_senha" type="password" placeholder="******">
-                    </div>
-                    <button class="botao" onclick="entrar()">CULTUI DIVINO INTERSIS</button>
-                </div>
-
-                <div id="div_aguardar" class="loading-div">
-                    <img src="/assets/circle-loading.gif" id="loading-gif">
-                </div>
-
-                <div id="div_erros_login"></div>
-            </div>
+    <div class="alerta_erro">
+        <div class="card_erro" id="cardErro">
+            <span id="mensagem_erro"></span>
         </div>
     </div>
+
+    <div class="container">
+        <div class="card card-login">
+
+            <h2>Bem-Vindo de Volta</h2>
+            <h3>HE IS AND WE ARE</h3>
+
+            <div class="formulario">
+
+                <div class="campo">
+                    <label for="ipt_email">E-Mail</label>
+                    <input
+                        id="ipt_email"
+                        type="email"
+                        placeholder="Login"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="ipt_senha">Senha</label>
+                    <input
+                        id="ipt_senha"
+                        type="password"
+                        placeholder="**"
+                    >
+                </div>
+
+                <button class="botao" onclick="entrar()">
+                    CULTUI DIVINO INTERSIS
+                </button>
+
+            </div>
+
+            <div id="div_aguardar" class="loading-div">
+                <img src="/assets/circle-loading.gif" id="loading-gif">
+            </div>
+
+            <div id="div_erros_login"></div>
+
+        </div>
+    </div>
+</div>
 </body>
 </html>
 <script>
 
 
     function entrar() {
-        aguardar();
-
         var emailVar = document.getElementById("ipt_email").value;
         var senhaVar = document.getElementById("ipt_senha").value;
+        var cardErro = document.getElementById("cardErro");
+        var mensagemErro = document.getElementById("mensagem_erro");
 
         if (emailVar == "" || senhaVar == "") {
-            document.getElementById("cardErro").style.display = "block";
-            document.getElementById("mensagem_erro").innerHTML = "(Mensagem de erro para todos os campos em branco)";
+            cardErro.style.display = "block";
+            mensagemErro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
             finalizarAguardar();
             return false;
         }
         else {
             setInterval(sumirMensagem, 5000)
         }
+
+        aguardar();
 
         console.log("FORM LOGIN: ", emailVar);
         console.log("FORM SENHA: ", senhaVar);
@@ -147,6 +167,7 @@
 
         }).catch(function (erro) {
             console.log(erro);
+            finalizarAguardar();
         })
 
         return false;

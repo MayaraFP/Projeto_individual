@@ -33,9 +33,9 @@
                 <a href="/escrituras.html">
                     As Escrituras
                 </a>
-                <a href="/banda.html">
+                <!--<a href="/banda.html">
                     A Banda
-                </a>
+                </a> -->
             </nav>
             <div class="botoes">
                 <a href="/cadastro.html"
@@ -49,53 +49,88 @@
             </div>
         </div>
     </header>
+    <!-- Seus banners laterais -->
     <div class="sidebannerL">
-        <img src="/assets/side_banner.png" alt="banner_fumaca">
+        <img src="/assets/side_banner.png" alt="Fumaça vermelha">
     </div>
+
     <div class="sidebannerR">
-        <img src="/assets/side_banner.png" alt="banner_fumaca">
+        <img src="/assets/side_banner.png" alt="Fumaça vermelha">
     </div>
-</body>
-<div class="login">
-    <div class="alerta_erro">
-      <div class="card_erro" id="cardErro">
-        <span id="mensagem_erro"></span>
-      </div>
-    </div>
-    <div class="container">
-      <div class="card card-cadastro">
-        <h2>Cadastro De Fiel</h2>
-        <h4>CONFIRME SUA ENTRADA NA CONGREGAÇÃO</h4>
-        <div class="formulario">
-          <div class="campo">
-            <label for="ipt_nome">Nome</label>
-            <input id="ipt_nome" type="text" placeholder="Insira seu nome" />
-          </div>
-          <div class="campo">
-            <label for="ipt_email">E-mail</label>
-            <input id="ipt_email" type="text" placeholder="Insira seu email ex. meuemail@gmail.com" />
-          </div>
-          <div class="campo">
-            <label for="ipt_senha">Senha</label>
-            <input id="ipt_senha" type="text" placeholder="********" />
-          </div>
-          <div class="campo">
-            <label for="ipt_confirmarSenha">Confirmar Senha</label>
-            <input id="ipt_confirmarSenha" type="password" placeholder="********" />
-          </div>
-          <button class="botao" onclick="cadastrar()">Registrar-se</button>
-          <div class="redirecionando">
-            <h3>Já pertence à congregação? <a href="#">Faça login</a>.</h3>
-          </div>
-        </div>
-        <div id="div_aguardar" class="loading-div">
-          <img src="/assets/circle-loading.gif" id="loading-gif" />
+
+    <main class="login">
+
+        <div class="alerta_erro">
+            <div class="card_erro" id="cardErro">
+                <span id="mensagem_erro"></span>
+            </div>
         </div>
 
-        <div id="div_erros_login"></div>
-      </div>
-    </div>
-  </div>
+        <div class="container">
+            <div class="card card-cadastro">
+
+                <h2>Cadastro De Fiel</h2>
+                <h4>CONFIRME SUA ENTRADA NA CONGREGAÇÃO</h4>
+
+                <div class="formulario">
+
+                    <div class="campo">
+                        <label for="ipt_nome">Nome</label>
+                        <input
+                            id="ipt_nome"
+                            type="text"
+                            placeholder="Insira seu nome"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="ipt_email">E-mail</label>
+                        <input
+                            id="ipt_email"
+                            type="email"
+                            placeholder="Insira seu e-mail"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="ipt_senha">Senha</label>
+                        <input
+                            id="ipt_senha"
+                            type="password"
+                            placeholder="****"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="ipt_confirmarSenha">Confirmar Senha</label>
+                        <input
+                            id="ipt_confirmarSenha"
+                            type="password"
+                            placeholder="****"
+                        >
+                    </div>
+
+                    <button class="botao" onclick="cadastrar()">
+                        Registrar-se
+                    </button>
+
+                    <div class="redirecionando">
+                        <h3>
+                            Já pertence à congregação?
+                            <a href="login.html">Faça login.</a>
+                        </h3>
+                    </div>
+
+                </div>
+
+                <div id="div_aguardar" class="loading-div">
+                    <img src="/assets/circle-loading.gif" id="loading-gif">
+                </div>
+
+            </div>
+        </div>
+
+    </main>
 </body>
 
 </html>
@@ -104,10 +139,16 @@
 
   function cadastrar() {
 
-    var nomeVar = ipt_nome.value;
-    var emailVar = ipt_email.value;
-    var senhaVar = ipt_senha.value;
-    var confirmacaoSenhaVar = ipt_confirmarSenha.value;
+    var nomeInput = document.getElementById("ipt_nome");
+    var emailInput = document.getElementById("ipt_email");
+    var senhaInput = document.getElementById("ipt_senha");
+    var confirmacaoSenhaInput = document.getElementById("ipt_confirmarSenha");
+    var cardErro = document.getElementById("cardErro");
+    var mensagemErro = document.getElementById("mensagem_erro");
+    var nomeVar = nomeInput.value;
+    var emailVar = emailInput.value;
+    var senhaVar = senhaInput.value;
+    var confirmacaoSenhaVar = confirmacaoSenhaInput.value;
 
     // Verificando se há algum campo em branco
     if (
@@ -117,7 +158,7 @@
       confirmacaoSenhaVar == "" 
     ) {
       cardErro.style.display = "block";
-      mensagem_erro.innerHTML =
+      mensagemErro.innerHTML =
         "(Mensagem de erro para todos os campos em branco)";
 
       finalizarAguardar();
@@ -125,6 +166,14 @@
     } else {
       setInterval(sumirMensagem, 5000);
     }
+
+    if (senhaVar !== confirmacaoSenhaVar) {
+      cardErro.style.display = "block";
+      mensagemErro.innerHTML = "As senhas não coincidem.";
+      return false;
+    }
+
+    aguardar();
 
     fetch("/usuarios/cadastrar", {
       method: "POST",
@@ -145,14 +194,17 @@
         if (resposta.ok) {
           cardErro.style.display = "block";
 
-          mensagem_erro.innerHTML =
+          mensagemErro.innerHTML =
             "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
 
           setTimeout(() => {
-            window.location = "login.html";
+            window.location = "/login.html";
           }, "2000");
 
-          limparFormulario();
+          nomeInput.value = "";
+          emailInput.value = "";
+          senhaInput.value = "";
+          confirmacaoSenhaInput.value = "";
           finalizarAguardar();
         } else {
           throw "Houve um erro ao tentar realizar o cadastro!";
@@ -167,6 +219,6 @@
   }
 
   function sumirMensagem() {
-    cardErro.style.display = "none";
+    document.getElementById("cardErro").style.display = "none";
   }
 </script>

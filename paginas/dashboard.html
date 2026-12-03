@@ -8,83 +8,206 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <header class="topbar">
-        <a class="brand" href="/index.html">
-            <img src="/assets/logo_umbra.png" alt="Logo Umbra Ecclesia">
-            <span>Umbra Ecclesia</span>
-        </a>
-        <nav aria-label="Navegação principal">
-            <a href="/index.html">Home</a>
-            <a href="/clero.html">O Clero</a>
-            <a href="/escrituras.html">As Escrituras</a>
-            <a class="active" href="/dashboard.html">Dashboard</a>
-            <a href="/cadastroD.html">Preferências</a>
-        </nav>
-    </header>
 
-    <main class="dashboard-shell">
-        <section class="intro">
-            <p class="eyebrow">Relatório da congregação</p>
-            <h1>As escolhas da comunidade Ghost</h1>
-            <p>Uma visão geral das preferências dos fiéis de Umbra Ecclesia.</p>
-        </section>
+    <div class="dashboard-layout">
 
-        <section class="kpi-grid" aria-label="Indicadores da comunidade">
-            <article class="kpi-card">
-                <span class="kpi-label">Registros da comunidade</span>
-                <strong id="kpi-registros">--</strong>
-                <small>usuários cadastrados</small>
-            </article>
-            <article class="kpi-card accent">
-                <span class="kpi-label">Músicas cadastradas</span>
-                <strong id="kpi-musicas">--</strong>
-                <small>faixas no catálogo</small>
-            </article>
-            <article class="kpi-card">
-                <span class="kpi-label">Papa favorito</span>
-                <strong id="kpi-papa">--</strong>
-                <small>preferência mais escolhida</small>
-            </article>
-        </section>
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
 
-        <section class="chart-grid" aria-label="Gráficos da comunidade">
-            <article class="panel donut-panel">
-                <div class="panel-heading">
-                    <div>
-                        <p class="eyebrow">A linhagem</p>
-                        <h2>Papas favoritos</h2>
-                    </div>
-                </div>
-                <div class="chart-wrap"><canvas id="papas-chart"></canvas></div>
-                <p class="empty-state" id="papas-empty">Ainda não existem preferências registradas.</p>
-            </article>
-            <article class="panel music-panel">
-                <div class="panel-heading">
-                    <div>
-                        <p class="eyebrow">As escrituras</p>
-                        <h2>Músicas favoritas</h2>
-                    </div>
-                </div>
-                <div class="chart-wrap"><canvas id="musicas-chart"></canvas></div>
-                <p class="empty-state" id="musicas-empty">Ainda não existem músicas favoritas registradas.</p>
-            </article>
-        </section>
+            <a class="sidebar-brand" href="/index.html">
+                <img src="/assets/logo_umbra.png" alt="Logo Umbra Ecclesia">
 
-        <section class="albums-section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">O altar da comunidade</p>
-                    <h2>Top 3 álbuns mais populares</h2>
-                </div>
+                <span>
+                    UMBRA<br>
+                    ECCLESIA
+                </span>
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-nav" aria-label="Navegação principal">
+
+                <a class="sidebar-link active" href="/dashboard.html">
+                    <span class="sidebar-icon">✥</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a class="sidebar-link" href="/cadastroD.html">
+                    <span class="sidebar-icon">✧</span>
+                    <span>Preferências</span>
+                </a>
+
+                <a class="sidebar-link" href="/index.html">
+                    <span class="sidebar-icon">⌂</span>
+                    <span>Página inicial</span>
+                </a>
+
+                <a class="sidebar-link" href="/clero.html">
+                    <span class="sidebar-icon">♱</span>
+                    <span>O Clero</span>
+                </a>
+
+                <a class="sidebar-link" href="/escrituras.html">
+                    <span class="sidebar-icon">♫</span>
+                    <span>As Escrituras</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a class="sidebar-link" href="/index.html">
+                    <span class="sidebar-icon">↪️</span>
+                    <span>Sair</span>
+                </a>
             </div>
-            <div class="albums-grid" id="albuns-list"></div>
-            <p class="empty-state" id="albuns-empty">Ainda não existem álbuns favoritos registrados.</p>
-        </section>
-    </main>
 
-    <footer class="footer">In Umbra, Congregamur <span>•</span> Umbra Ecclesia</footer>
+        </aside>
 
-    <script>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="dashboard-main">
+
+            <main class="dashboard-shell">
+
+                <!-- INTRODUÇÃO -->
+                <section class="intro">
+
+                    <p class="eyebrow">Relatório da congregação</p>
+
+                    <h1>As escolhas da comunidade Ghost</h1>
+
+                    <p>
+                        Uma visão geral das preferências dos fiéis
+                        de Umbra Ecclesia.
+                    </p>
+
+                </section>
+
+
+                <!-- INDICADORES -->
+                <section class="kpi-grid" aria-label="Indicadores da comunidade">
+
+                    <article class="kpi-card">
+
+                        <span class="kpi-label">
+                            Registros da comunidade
+                        </span>
+
+                        <strong id="kpi-registros">--</strong>
+
+                        <small>usuários cadastrados</small>
+
+                    </article>
+
+
+                    <article class="kpi-card accent">
+
+                        <span class="kpi-label">
+                            Músicas cadastradas
+                        </span>
+
+                        <strong id="kpi-musicas">--</strong>
+
+                        <small>faixas no catálogo</small>
+
+                    </article>
+
+
+                    <article class="kpi-card">
+
+                        <span class="kpi-label">
+                            Papa favorito
+                        </span>
+
+                        <strong id="kpi-papa">--</strong>
+
+                        <small>preferência mais escolhida</small>
+
+                    </article>
+
+                </section>
+
+
+                <!-- GRÁFICOS -->
+                <section class="chart-grid" aria-label="Gráficos da comunidade">
+
+                    <article class="panel donut-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">A linhagem</p>
+                                <h2>Papas favoritos</h2>
+                            </div>
+                        </div>
+
+                        <div class="chart-wrap">
+                            <canvas id="papas-chart"></canvas>
+                        </div>
+
+                        <p class="empty-state" id="papas-empty">
+                            Ainda não existem preferências registradas.
+                        </p>
+
+                    </article>
+
+
+                    <article class="panel music-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">As escrituras</p>
+                                <h2>Músicas favoritas</h2>
+                            </div>
+                        </div>
+
+                        <div class="chart-wrap">
+                            <canvas id="musicas-chart"></canvas>
+                        </div>
+
+                        <p class="empty-state" id="musicas-empty">
+                            Ainda não existem músicas favoritas registradas.
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ÁLBUNS -->
+                <section class="albums-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">O altar da comunidade</p>
+                            <h2>Top 3 álbuns mais populares</h2>
+                        </div>
+                    </div>
+
+                    <div class="albums-grid" id="albuns-list"></div>
+
+                    <p class="empty-state" id="albuns-empty">
+                        Ainda não existem álbuns favoritos registrados.
+                    </p>
+
+                </section>
+
+            </main>
+
+
+            <!-- RODAPÉ -->
+            <footer class="footer">
+                In Umbra, Congregamur
+                <span>•</span>
+                Umbra Ecclesia
+            </footer>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+<script>
         const chartColors = ['#b3122f', '#c49a52', '#6e1d2f', '#e0c278', '#53202c', '#8e6a35', '#d14752'];
 
         function formatarNumero(valor) {
@@ -198,5 +321,3 @@
 
         carregarDashboard();
     </script>
-</body>
-</html>

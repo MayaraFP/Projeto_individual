@@ -125,6 +125,120 @@
     border-color: #D6B36A;
 }
 
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #1b1b1b;
+    color: #e4d7c0;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+/* Painel de conteúdo */
+
+.escrituras {
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    padding: 35px 10%;
+    box-sizing: border-box;
+    background-color: #101010;
+}
+
+/* Introdução */
+
+.introducao-escrituras {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.introducao-escrituras h1 {
+    color: #c4a45c;
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    font-weight: 400;
+    margin: 0 0 5px;
+}
+
+.introducao-escrituras h3 {
+    color: #a98d53;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin: 0 0 15px;
+}
+
+.introducao-escrituras p {
+    color: #c5b9a6;
+    font-size: 16px;
+}
+
+.ornamento {
+    width: 70%;
+    height: 1px;
+    margin: 22px auto;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #a00000,
+        #c4a45c,
+        #a00000,
+        transparent
+    );
+}
+
+/* Músicas */
+
+.secao-favoritas h2 {
+    color: #c4a45c;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.descricao-secao {
+    color: #a99c89;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.lista-musicas {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.musica {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(196, 164, 92, 0.2);
+    background-color: #241919;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    margin-top: 8px;
+}
+
+.musica iframe {
+    display: block;
+    width: 100%;
+    border: none;
+}
+
+/* Assinatura */
+
+.assinatura-escrituras {
+    margin-top: 40px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(196, 164, 92, 0.3);
+    text-align: center;
+}
+
+.assinatura-escrituras p {
+    color: #a98d53;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
 
 /* FOOTER */
 

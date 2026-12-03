@@ -1,0 +1,189 @@
+/* Estilos exclusivos da página de preferências. A estrutura geral vem de dashboard.css. */
+
+.form-page {
+    margin: 0 auto;
+    max-width: 1150px;
+    padding: 0 0 40px;
+}
+
+.page-heading {
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    color: var(--pergaminho);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.page-description {
+    color: var(--texto-secundario);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.preference-form {
+    background: linear-gradient(145deg, #241d20, #1b1719);
+    border: 1px solid var(--borda);
+    padding: clamp(25px, 4vw, 48px);
+}
+
+.field {
+    display: grid;
+    gap: 11px;
+    margin-bottom: 32px;
+}
+
+.field > label {
+    color: var(--dourado);
+    font-family: 'Cinzel', serif;
+    font-size: .82rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.field select,
+.field input[type="text"] {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    background: #111012;
+    border: 1px solid #604b42;
+    border-radius: 0;
+    color: var(--pergaminho);
+    font: inherit;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.field select:focus,
+.field input[type="text"]:focus {
+    border-color: var(--dourado);
+}
+
+.album-opcoes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 18px;
+    margin-top: 5px;
+}
+
+.album-opcao {
+    position: relative;
+    display: block;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.album-opcao input {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    opacity: 0;
+}
+
+.album-opcao img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 2px solid transparent;
+    transition: .2s ease;
+}
+
+.album-opcao span {
+    display: block;
+    padding-top: 10px;
+    color: var(--pergaminho);
+    font-size: .82rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.album-opcao:hover img {
+    border-color: var(--dourado);
+    transform: translateY(-3px);
+}
+
+.album-opcao input:checked + img,
+.album-opcao input:focus-visible + img {
+    border: 3px solid var(--vermelho);
+    outline: 2px solid var(--dourado);
+    outline-offset: 2px;
+}
+
+.form-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.form-actions button {
+    padding: 15px 28px;
+    background: var(--vermelho);
+    border: 1px solid var(--dourado);
+    color: var(--pergaminho);
+    cursor: pointer;
+    font: inherit;
+    transition: .2s ease;
+}
+
+.form-actions button:hover,
+.form-actions button:focus-visible {
+    background: var(--dourado);
+    color: var(--fundo);
+    outline: none;
+}
+
+.feedback {
+    min-height: 1.4em;
+    color: var(--dourado);
+}
+
+@media (max-width: 900px) {
+    .dashboard-main {
+        margin-left: 0;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar-bottom {
+        margin-top: 18px;
+    }
+
+    .dashboard-shell {
+        padding-top: 40px;
+    }
+
+    .album-opcoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .sidebar-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .preference-form {
+        padding: 20px;
+    }
+
+    .album-opcoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 10px;
+    }
+}

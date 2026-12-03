@@ -16,6 +16,11 @@ var portaApp = process.env.APP_PORT || 3333;
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cors());
+app.get("/spotify/config", function (req, res) {
+    res.json({
+        clientId: process.env.SPOTIFY_CLIENT_ID || ""
+    });
+});
 app.use(express.static(path.join(__dirname, "paginas")));
 app.use(express.static(path.join(__dirname, "style")));
 app.use("/assets", express.static(path.join(__dirname, "assets")));
