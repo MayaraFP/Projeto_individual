@@ -234,9 +234,14 @@
     font-weight: normal;
 }
 
-.escrituras h2 a {
+.escrituras h2{
     color: inherit;
     text-decoration: none;
+}
+
+.escrituras a{
+    text-decoration: none;
+    color: #E5E5E5;
 }
 
 .escrituras .discos {
@@ -336,13 +341,6 @@
     color: #E5E5E5;
     font-family: 'Cinzel', serif;
     font-size: 16px;
-}
-
-@media (max-width: 900px) {
-    .album-card {
-        flex-basis: calc((100% - 36px) / 4);
-        width: calc((100% - 36px) / 4);
-    }
 }
 
 body {
@@ -510,6 +508,11 @@ body {
 
     margin: 0 0 8px 0;
     text-decoration: none;
+}
+
+.papas a {
+    text-decoration: none;
+    color: #E5E5E5;
 }
 
 .pontificies {
